@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSmart | Irrigação Automática Inteligente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navegação Superior -->
+    <nav class="top-nav">
+        <div class="logo">
+            <i class="ph ph-drop-half-bottom"></i>
+            <span>AgroSmart</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#sobre">Quem Somos</a></li>
+            <li><a href="#areas">Áreas</a></li>
+            <li><a href="#sistema">Sistema</a></li>
+            <li><a href="#tecnico">Técnico</a></li>
+            <li><a href="#sustentabilidade">Sustentabilidade</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- HERO SECTION COM SLIDER -->
+        <section id="home" class="hero-section">
+            <div class="hero-slider">
+                <div class="slide active">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4DPDseHVkw7njNJ-2auVhDP7WlFuMtuu7Gg&s" alt="Irrigação">
+                    <div class="slide-overlay"></div>
+                    <div class="slide-content">
+                        <h1>Irrigação Inteligente</h1>
+                        <p>Tecnologia que preserva o futuro do nosso planeta</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAlhLxv7-_k1NSFj8yUY3ay4_e-mpZ1zOeDA&s" alt="Agricultura">
+                    <div class="slide-overlay"></div>
+                    <div class="slide-content">
+                        <h1>Economia de Água</h1>
+                        <p>Reduza até 50% no consumo com automação precisa</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi-AD-bW_zgRd2W08_Vz4sV8l_tRqIl5tHSA&s" alt="Sustentabilidade">
+                    <div class="slide-overlay"></div>
+                    <div class="slide-content">
+                        <h1>Sustentabilidade Real</h1>
+                        <p>Aliando tecnologia e consciência ambiental</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbd-_xyHSpbyjktLaJCBaDAgtJITdQw8TRbA&s" alt="Tecnologia">
+                    <div class="slide-overlay"></div>
+                    <div class="slide-content">
+                        <h1>Controle Total</h1>
+                        <p>Monitore e controle de qualquer lugar do mundo</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="slider-btn prev" onclick="changeSlide(-1)"><i class="ph ph-caret-left"></i></button>
+            <button class="slider-btn next" onclick="changeSlide(1)"><i class="ph ph-caret-right"></i></button>
+            
+            <div class="slider-dots">
+                <span class="dot active" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: DASHBOARD -->
+        <section id="dashboard" class="section">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-chart-line-up"></i>
+                    <span>MONITORAMENTO EM TEMPO REAL</span>
+                </div>
+                <h1>Painel de Controle Inteligente</h1>
+                <p>Acompanhe todos os dados do seu sistema de irrigação</p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card stat-card gradient-card-1">
+                    <div class="card-icon-wrapper">
+                        <i class="ph ph-plant"></i>
+                    </div>
+                    <h3>Umidade do Solo</h3>
+                    <p class="value" id="umidade">--%</p>
+                    <div class="card-footer">
+                        <span class="status-indicator active"></span>
+                        <span>Sensor Ativo</span>
+                    </div>
+                </div>
+                <div class="card stat-card gradient-card-2">
+                    <div class="card-icon-wrapper">
+                        <i class="ph ph-thermometer"></i>
+                    </div>
+                    <h3>Temperatura</h3>
+                    <p class="value" id="temperatura">--°C</p>
+                    <div class="card-footer">
+                        <span class="status-indicator active"></span>
+                        <span>Monitorando</span>
+                    </div>
+                </div>
+                <div class="card stat-card gradient-card-3">
+                    <div class="card-icon-wrapper">
+                        <i class="ph ph-drop"></i>
+                    </div>
+                    <h3>Consumo de Água</h3>
+                    <p class="value" id="consumo">-- L</p>
+                    <div class="card-footer">
+                        <span class="status-indicator active"></span>
+                        <span>Economizando</span>
+                    </div>
+                </div>
+                <div class="card action-card gradient-card-4">
+                    <div class="card-icon-wrapper">
+                        <i class="ph ph-power"></i>
+                    </div>
+                    <h3>Irrigação Manual</h3>
+                    <button id="btn-irrigar" class="btn-primary" onclick="toggleIrrigation()">
+                        <i class="ph ph-play"></i> Ativar Agora
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: QUEM SOMOS -->
+        <section id="sobre" class="section bg-gradient">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-lightbulb"></i>
+                    <span>QUEM SOMOS</span>
+                </div>
+                <h2>Por que estamos fazendo?</h2>
+                <p>Aprofundado na realidade ambiental e tecnológica</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-globe"></i>
+                    </div>
+                    <h3>Escassez Hídrica Global</h3>
+                    <p>A água potável representa menos de 1% de toda a água do planeta. Diante do crescimento populacional, gerenciar esse recurso não é mais uma escolha, mas uma obrigação.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-drop-slash"></i>
+                    </div>
+                    <h3>Desperdício Invisível</h3>
+                    <p>Na irrigação comum, grande parte da água evapora antes de atingir as raízes ou penetra fundo demais no solo, carregando nutrientes embora (lixiviação).</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-cloud-rain"></i>
+                    </div>
+                    <h3>Mudanças Climáticas</h3>
+                    <p>O regime de chuvas mudou no mundo todo. Produtores rurais e gestores urbanos não podem mais depender do clima para planejar suas regas.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-database"></i>
+                    </div>
+                    <h3>Falta de Dados no Campo</h3>
+                    <p>A maioria das pessoas irriga no "olhômetro". Sem dados exatos, gasta-se mais dinheiro, mais energia elétrica e mais água do que o necessário.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 4rem;">
+                <h2>Nosso Objetivo</h2>
+            </div>
+            <div class="grid-4">
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-code"></i>
+                    </div>
+                    <h4>Desenvolver Tecnologia Nacional</h4>
+                    <p>Criar um ecossistema inteligente, utilizando componentes acessíveis e software livre para baratear o custo final.</p>
+                </div>
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-leaf"></i>
+                    </div>
+                    <h4>Preservar Recursos Naturais</h4>
+                    <p>Reduzir o consumo de água na agricultura, jardinagem e recuperação ambiental em larga escala.</p>
+                </div>
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-device-mobile"></i>
+                    </div>
+                    <h4>Acessibilidade Digital</h4>
+                    <p>Entregar um painel web tão simples que qualquer pessoa, mesmo sem conhecimento técnico, consiga usar.</p>
+                </div>
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-recycle"></i>
+                    </div>
+                    <h4>Promover Sustentabilidade Ativa</h4>
+                    <p>Transformar dados brutos em ações ecológicas práticas que geram impacto imediato no meio ambiente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: ÁREAS DE ATUAÇÃO -->
+        <section id="areas" class="section">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-map-trifold"></i>
+                    <span>APLICAÇÕES</span>
+                </div>
+                <h2>Áreas de Atuação e Aplicação Expandida</h2>
+            </div>
+
+            <div class="area-block">
+                <h3 class="area-title">
+                    <i class="ph ph-tree"></i>
+                    <span>Áreas Verdes</span>
+                    <span class="area-subtitle">Preservação, Produção e Paisagismo</span>
+                </h3>
+
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi-AD-bW_zgRd2W08_Vz4sV8l_tRqIl5tHSA&s" alt="Agricultura">
+                        <div class="gallery-overlay">
+                            <h4>Agricultura de Precisão</h4>
+                            <p>Adaptação a diferentes culturas</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbd-_xyHSpbyjktLaJCBaDAgtJITdQw8TRbA&s" alt="Paisagismo">
+                        <div class="gallery-overlay">
+                            <h4>Paisagismo Urbano Inteligente</h4>
+                            <p>Paredes verdes e parques</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf6Vuy2F1Yl_62pCsYXOu4gbt5_9yS3qjEIA&s" alt="Estufas">
+                        <div class="gallery-overlay">
+                            <h4>Estufas e Hidroponia</h4>
+                            <p>Monitoramento milimétrico</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="area-card">
+                        <div class="area-icon">
+                            <i class="ph ph-carrot"></i>
+                        </div>
+                        <h4>Agricultura de Precisão</h4>
+                        <p>O sistema se adapta a diferentes culturas (hortaliças, grãos, frutas). Ele entende que um pé de alface precisa de uma umidade diferente de um pé de tomate, aplicando a gota exata.</p>
+                    </div>
+                    <div class="area-card">
+                        <div class="area-icon">
+                            <i class="ph ph-buildings"></i>
+                        </div>
+                        <h4>Paisagismo Urbano Inteligente</h4>
+                        <p>Perfeito para "paredes verdes" de prédios modernos, canteiros centrais de avenidas e parques públicos. Evita que a água respingue nas calçadas ou evapore no asfalto quente.</p>
+                    </div>
+                    <div class="area-card">
+                        <div class="area-icon">
+                            <i class="ph ph-flower-lotus"></i>
+                        </div>
+                        <h4>Estufas e Hidroponia</h4>
+                        <p>Monitoramento milimétrico para o cultivo de plantas sensíveis. O sistema cria um microclima ideal, regulando o fluxo de água de acordo com a umidade interna do ar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="area-block">
+                <h3 class="area-title recovery">
+                    <i class="ph ph-seedling"></i>
+                    <span>Recuperação Ambiental</span>
+                    <span class="area-subtitle">Recuperação e Regeneração</span>
+                </h3>
+
+                <div class="grid-3">
+                    <div class="area-card">
+                        <div class="area-icon">
+                            <i class="ph ph-tree-structure"></i>
+                        </div>
+                        <h4>Reflorestamento de Precisão</h4>
+                        <p>Áreas que sofreram queimadas perdem a cobertura vegetal protetora. As novas mudas morrem facilmente com o sol forte. O sistema garante o fornecimento crítico de água até que as raízes fiquem profundas.</p>
+                    </div>
+                    <div class="area-card">
+                        <div class="area-icon">
+                            <i class="ph ph-sparkle"></i>
+                        </div>
+                        <h4>Recuperação de Solos Degradados</h4>
+                        <p>Solos compactados ou arenosos demais têm dificuldade para reter nutrientes. A irrigação suave e automatizada mantém a terra úmida o suficiente para que microrganismos benéficos voltem a habitar o local.</p>
+                    </div>
+                    <div class="area-card">
+                        <div class="area-icon">
+                            <i class="ph ph-shield-check"></i>
+                        </div>
+                        <h4>Controle da Desertificação</h4>
+                        <p>Em regiões semiáridas, o sistema ajuda a fixar barreiras de vegetação nativa, impedindo que a areia e a seca avancem sobre terras produtivas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: SISTEMA -->
+        <section id="sistema" class="section bg-gradient">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-cpu"></i>
+                    <span>TECNOLOGIA</span>
+                </div>
+                <h2>O Sistema e Suas Funcionalidades Técnicas</h2>
+            </div>
+
+            <div class="section-header" style="margin-top: 3rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Funcionalidade do Site</h3>
+            </div>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-monitor"></i>
+                    </div>
+                    <h3>Dashboard em Tempo Real</h3>
+                    <p>Telas limpas com gráficos de linha que mostram a umidade do solo, temperatura ambiente e previsão do tempo local.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-remote-control"></i>
+                    </div>
+                    <h3>Controle Remoto Total</h3>
+                    <p>Um botão virtual seguro permite forçar uma rega ou cancelar uma irrigação agendada caso comece a chover na região.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-hard-drives"></i>
+                    </div>
+                    <h3>Histórico e Big Data</h3>
+                    <p>Armazenamento de dados de consumo por meses. O usuário pode exportar relatórios em PDF ou Excel para auditorias ambientais.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-bell-ringing"></i>
+                    </div>
+                    <h3>Notificações Inteligentes</h3>
+                    <p>Sistema de envio de alertas (via e-mail ou WhatsApp integrado) se a umidade cair demais ou se a bomba parar.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 4rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Diferenciais Técnicos</h3>
+            </div>
+            <div class="grid-3">
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-device-mobile-camera"></i>
+                    </div>
+                    <h4>Interface Responsiva</h4>
+                    <p>Funciona perfeitamente em computadores, tablets ou celulares sem perder nenhuma função.</p>
+                </div>
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-wifi-low"></i>
+                    </div>
+                    <h4>Baixo Consumo de Dados</h4>
+                    <p>Otimizado para carregar rápido mesmo em conexões de internet lentas do interior (redes 3G/4G rurais).</p>
+                </div>
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-lock-key"></i>
+                    </div>
+                    <h4>Segurança da Informação</h4>
+                    <p>Acesso protegido por criptografia de ponta para garantir que ninguém mal-intencionado altere os parâmetros.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 4rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Como ele funciona?</h3>
+                <p>A Jornada do Dado</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="ph ph-scan"></i>
+                    </div>
+                    <h4>Sensoriamento</h4>
+                    <p>O higrômetro de solo lê a resistência elétrica da terra (quanto mais água, menor a resistência).</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="ph ph-wifi-high"></i>
+                    </div>
+                    <h4>Transmissão</h4>
+                    <p>A placa controladora (Arduino ou ESP32) envia essa leitura via Wi-Fi ou Rádio para a internet.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="ph ph-gear"></i>
+                    </div>
+                    <h4>Processamento Web</h4>
+                    <p>O nosso site recebe a informação e cruza com a configuração salva pelo usuário.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="ph ph-brain"></i>
+                    </div>
+                    <h4>Tomada de Decisão</h4>
+                    <p>Se a umidade estiver abaixo do nível crítico, o site envia um comando de volta para abrir a válvula.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-icon">
+                        <i class="ph ph-check-circle"></i>
+                    </div>
+                    <h4>Encerramento</h4>
+                    <p>Sensores confirmam que a terra está molhada no nível certo e o site desliga o fluxo, registrando o consumo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- NOVAS SEÇÕES TÉCNICAS AVANÇADAS -->
+        <!-- ========================================== -->
+
+        <!-- SEÇÃO: TESTES DE VALIDAÇÃO -->
+        <section id="tecnico" class="section">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-flask"></i>
+                    <span>Laboratório</span>
+                </div>
+                <h2>Testes de Validação e Calibração</h2>
+                <p>Rigor científico em cada etapa do desenvolvimento</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-target"></i>
+                    </div>
+                    <h3>Calibração de Sensores</h3>
+                    <p>Como a equipe calibrou a margem de erro dos sensores de umidade para oscilar em no máximo ±3%, garantindo leituras precisas em diferentes tipos de solo.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-lightning"></i>
+                    </div>
+                    <h3>Testes de Estresse de Carga</h3>
+                    <p>Ensaios elétricos realizados nos relés para garantir que a ativação da bomba não queime o circuito, mesmo sob uso contínuo e picos de tensão.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-battery-full"></i>
+                    </div>
+                    <h3>Autonomia Energética</h3>
+                    <p>Gráficos e testes operacionais comprovando que o sistema funciona por mais de 48 horas seguidas sem luz solar, utilizando bateria de backup.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-test-tube"></i>
+                    </div>
+                    <h3>Simulações de Bancada</h3>
+                    <p>Resultados dos primeiros testes em ambiente controlado antes de levar os protótipos para o campo de verdade, validando toda a lógica de automação.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: ARQUITETURA DE DADOS -->
+        <section class="section bg-gradient">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-code"></i>
+                    <span>Engenharia de Software</span>
+                </div>
+                <h2>Arquitetura de Dados</h2>
+                <p>Tecnologia de ponta aplicada ao campo</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-wifi-high"></i>
+                    </div>
+                    <h3>Protocolos de Comunicação</h3>
+                    <p>Explicação técnica de por que escolhemos Wi-Fi, LoRaWAN ou ZigBee para a transmissão dos dados de campo, considerando alcance, consumo e custo.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-shield-checkered"></i>
+                    </div>
+                    <h3>Segurança e Criptografia</h3>
+                    <p>Como os dados coletados do solo são protegidos contra invasões ou comandos falsos de acionamento, utilizando TLS e autenticação de dois fatores.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-cloud"></i>
+                    </div>
+                    <h3>Estrutura de Nuvem (Cloud)</h3>
+                    <p>Detalhes de como o microcontrolador conversa em tempo real com servidores e bancos de dados, utilizando WebSockets para comunicação bidirecional.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-brain"></i>
+                    </div>
+                    <h3>Modelagem de Algoritmos</h3>
+                    <p>O passo a passo lógico que o sistema faz para decidir se vai abrir a água, utilizando Lógica Fuzzy e Machine Learning para decisões inteligentes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: AGRONOMIA APLICADA -->
+        <section class="section">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-plant"></i>
+                    <span>Ciência Agrícola</span>
+                </div>
+                <h2>Agronomia Aplicada e Variáveis de Campo</h2>
+                <p>Integração entre tecnologia e ciência do solo</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-thermometer-hot"></i>
+                    </div>
+                    <h3>Cálculo de Evapotranspiração (ET)</h3>
+                    <p>Como o sistema calcula a perda de água do solo e a transpiração das folhas combinando vento, calor e radiação solar, usando a fórmula de Penman-Monteith.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-cloud-sun"></i>
+                    </div>
+                    <h3>Fatores Agroclimáticos</h3>
+                    <p>Tabelas mostrando como o sistema se comporta sob diferentes taxas de umidade do ar e temperatura, ajustando automaticamente o volume de água.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-atom"></i>
+                    </div>
+                    <h3>Mapeamento de Nutrientes</h3>
+                    <p>Discussão técnica sobre como a umidade controlada evita a lixiviação (lavagem) dos nutrientes do solo, mantendo a fertilidade por mais tempo.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-leaf"></i>
+                    </div>
+                    <h3>Análise de Estresse Hídrico</h3>
+                    <p>Como o monitoramento constante impede que a planta atinja o "ponto de murcha permanente", garantindo saúde vegetal em todas as fases do cultivo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: MANUTENÇÃO PREDITIVA -->
+        <section class="section bg-gradient">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-wrench"></i>
+                    <span>Operação</span>
+                </div>
+                <h2>Manutenção Preditiva e Operação</h2>
+                <p>Longevidade e confiabilidade do sistema</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-warning-diamond"></i>
+                    </div>
+                    <h3>Diagnóstico Automático de Falhas</h3>
+                    <p>Como o sistema identifica sozinho e avisa se um aspersor estiver quebrado ou se houver vazamento na válvula, evitando desperdícios silenciosos.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-timer"></i>
+                    </div>
+                    <h3>Ciclo de Vida dos Componentes</h3>
+                    <p>Estimativa de durabilidade das tubulações, sensores e atuadores sob sol e chuva severos, com planos de substituição preventiva.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-funnel"></i>
+                    </div>
+                    <h3>Limpeza e Retrolavagem</h3>
+                    <p>O processo de purga dos filtros de disco para evitar que a areia e micropartículas travem os gotejadores, mantendo o fluxo constante.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-snowflake"></i>
+                    </div>
+                    <h3>Guia de Hibernação</h3>
+                    <p>Passos técnicos para esvaziar o sistema ou protegê-lo durante períodos de geada ou entressafras longas, evitando danos por congelamento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: SUSTENTABILIDADE -->
+        <section id="sustentabilidade" class="section">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-globe-hemisphere-west"></i>
+                    <span>Impacto Global</span>
+                </div>
+                <h2>Sustentabilidade e Regulamentação</h2>
+                <p>Compromisso com o planeta e com as normas</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-drop-half-bottom"></i>
+                    </div>
+                    <h3>Eficiência de Uso da Água (WUE)</h3>
+                    <p>Indicadores matemáticos que provam a porcentagem exata de água economizada por área irrigada, com métricas auditáveis e comparáveis.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-factory"></i>
+                    </div>
+                    <h3>Redução da Pegada de Carbono</h3>
+                    <p>Cálculos de economia de energia elétrica (KWh) ao usar bombas eficientes e inversores de frequência, reduzindo emissões de CO₂.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-certificate"></i>
+                    </div>
+                    <h3>Conformidade com Normas Técnicas</h3>
+                    <p>Seção listando o alinhamento do projeto com normas globais ou nacionais de segurança elétrica e manejo de água (ABNT, ISO, etc).</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-mountains"></i>
+                    </div>
+                    <h3>Preservação de Mananciais</h3>
+                    <p>O impacto ecológico de não retirar água subterrânea além da capacidade de recarga do lençol freático, protegendo nascentes e rios.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: VIABILIDADE ECONÔMICA -->
+        <section class="section bg-gradient">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-chart-line-up"></i>
+                    <span>Negócios</span>
+                </div>
+                <h2>Viabilidade Econômica e Escalabilidade</h2>
+                <p>Retorno sobre investimento comprovado</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-coins"></i>
+                    </div>
+                    <h4>Análise de Custo de Implementação</h4>
+                    <p>Detalhamento do custo das peças físicas (hardware barato) versus o retorno financeiro em água, energia e mão de obra economizados.</p>
+                </div>
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-arrows-out-line-vertical"></i>
+                    </div>
+                    <h4>Estudo de Escalabilidade</h4>
+                    <p>Como o sistema pode crescer de uma horta comunitária de 10 metros para uma fazenda de 50 hectares sem mudar a lógica central.</p>
+                </div>
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-house-line"></i>
+                    </div>
+                    <h4>Manutenção do Valor de Ativos</h4>
+                    <p>Como a automação valoriza o terreno agrícola ou o imóvel comercial ao longo dos anos, tornando-se um diferencial de mercado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: CRONOGRAMA -->
+        <section id="cronograma" class="section">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-calendar-check"></i>
+                    <span>DESENVOLVIMENTO</span>
+                </div>
+                <h2>Cronograma e Desafios</h2>
+                <p>Ótimo para TCC ou Trabalho Escolar</p>
+            </div>
+
+            <div class="section-header" style="margin-top: 3rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Etapas do Desenvolvimento</h3>
+            </div>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-paint-brush-broad"></i>
+                    </div>
+                    <h3>Fase 1: Pesquisa e Design (UX/UI)</h3>
+                    <p>Alinhamento da ideia e desenho das telas do site focando na facilidade de uso.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-database"></i>
+                    </div>
+                    <h3>Fase 2: Arquitetura e Banco de Dados</h3>
+                    <p>Criação da estrutura do site para receber milhares de dados dos sensores sem travar.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-plug-charging"></i>
+                    </div>
+                    <h3>Fase 3: Integração de Hardware</h3>
+                    <p>Conexão dos sensores físicos com a plataforma web através de protocolos de internet (APIs).</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-test-tube"></i>
+                    </div>
+                    <h3>Fase 4: Testes de Campo</h3>
+                    <p>Instalação do protótipo em plantas reais para ajustar as regras de automação e corrigir erros de código.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 4rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Desafios Superados</h3>
+            </div>
+            <div class="grid-3">
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-sliders"></i>
+                    </div>
+                    <h4>Calibração de Sensores</h4>
+                    <p>Descobrir o ponto exato de umidade para diferentes tipos de terra (arenosa, argilosa e preta).</p>
+                </div>
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-wifi-x"></i>
+                    </div>
+                    <h4>Conectividade</h4>
+                    <p>Fazer o sistema enviar dados estáveis mesmo em locais distantes do roteador de internet.</p>
+                </div>
+                <div class="objective-card">
+                    <div class="obj-icon">
+                        <i class="ph ph-battery-charging"></i>
+                    </div>
+                    <h4>Consumo de Energia</h4>
+                    <p>Configurar o hardware para entrar em modo de economia de energia quando não estiver irrigando.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: IMPACTO E BENEFÍCIOS -->
+        <section class="section bg-gradient">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-trophy"></i>
+                    <span>RESULTADOS</span>
+                </div>
+                <h2>Impacto, Benefícios e Conclusão</h2>
+            </div>
+
+            <div class="section-header" style="margin-top: 3rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Benefícios Diretos</h3>
+            </div>
+            <div class="grid-2">
+                <div class="benefits-card">
+                    <h3><i class="ph ph-chart-line-up"></i> Economia Financeira Real</h3>
+                    <p>Redução de até 50% na conta de água e queda expressiva no uso de energia elétrica das bombas.</p>
+                </div>
+                <div class="benefits-card">
+                    <h3><i class="ph ph-clock"></i> Ganho de Tempo</h3>
+                    <p>Autonomia total para o usuário viajar ou focar em outras tarefas enquanto o sistema cuida das plantas.</p>
+                </div>
+                <div class="benefits-card">
+                    <h3><i class="ph ph-plant"></i> Saúde Vegetal Perfeita</h3>
+                    <p>Evita o encharcamento (que apodrece raízes e gera fungos) e a seca (que murcha e mata as folhas).</p>
+                </div>
+                <div class="benefits-card">
+                    <h3><i class="ph ph-house-line"></i> Valorização do Imóvel</h3>
+                    <p>Propriedades com sistemas automatizados e ecológicos valem mais no mercado atual.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 4rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Conclusão</h3>
+            </div>
+            <div class="conclusion-card" style="max-width: 900px; margin: 0 auto;">
+                <p>A automação da irrigação desenvolvida por Bruno, Elisandra, Kauã, Mariany e Welington representa o futuro da gestão ambiental. Não se trata apenas de ligar e desligar a água por conta própria, mas sim de aplicar inteligência de dados para proteger o planeta.</p>
+                <div class="highlight-box">
+                    <p>Unindo tecnologia web intuitiva com o respeito à natureza, este projeto entrega uma resposta concreta ao desperdício hídrico. Seja trazendo vida de volta para uma floresta degradada ou mantendo a beleza de um jardim urbano, o controle automatizado da água é a chave para a sustentabilidade.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: FAQ -->
+        <section id="faq" class="section">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-question"></i>
+                    <span>DÚVIDAS</span>
+                </div>
+                <h2>Perguntas Frequentes</h2>
+            </div>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-wifi-slash"></i>
+                    </div>
+                    <h3>O sistema funciona se acabar a internet?</h3>
+                    <p>Sim, o hardware possui uma programação interna de segurança para manter as regas básicas até a conexão voltar.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-house"></i>
+                    </div>
+                    <h3>Posso usar em vasos de apartamento?</h3>
+                    <p>Com certeza. O sistema é escalável e funciona desde pequenos vasos até grandes plantações.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-cloud-sun"></i>
+                    </div>
+                    <h3>Como o site sabe se vai chover?</h3>
+                    <p>Nossos servidores são integrados com APIs de previsão do tempo, evitando ligar os irrigadores se a chuva já estiver a caminho.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="ph ph-shield-check"></i>
+                    </div>
+                    <h3>É seguro usar esse sistema?</h3>
+                    <p>Sim! Utilizamos criptografia de ponta e protocolos seguros para proteger todos os dados e o controle do sistema.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: EQUIPE -->
+        <section id="equipe" class="section bg-gradient">
+            <div class="section-header">
+                <div class="header-badge">
+                    <i class="ph ph-users-three"></i>
+                    <span>DESENVOLVEDORES</span>
+                </div>
+                <h2>Equipe de Desenvolvedores e Funções</h2>
+            </div>
+            <div class="grid-3 team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="ph ph-code-block"></i>
+                    </div>
+                    <h4>Bruno</h4>
+                    <p class="team-role">Desenvolvedor Back-End</p>
+                    <p>Responsável por construir a arquitetura do servidor, o banco de dados e a lógica que decide quando ligar ou desligar as bombas.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="ph ph-database"></i>
+                    </div>
+                    <h4>Elisandra</h4>
+                    <p class="team-role">Engenheira de Dados e Analista Ambiental</p>
+                    <p>Cuida do cálculo do balanço hídrico das plantas e analisa o impacto ecológico do projeto na economia de água.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="ph ph-paint-brush"></i>
+                    </div>
+                    <h4>Kauã</h4>
+                    <p class="team-role">Designer UX/UI e Front-End</p>
+                    <p>Criou a identidade visual, o layout responsivo do site e garante que a navegação seja simples.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="ph ph-file-text"></i>
+                    </div>
+                    <h4>Mariany</h4>
+                    <p class="team-role">Gerente de Produto e Documentação</p>
+                    <p>Responsável pela pesquisa de mercado, escrita dos manuais do usuário e garantia de que o projeto cumpra as metas.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <i class="ph ph-cpu"></i>
+                    </div>
+                    <h4>Welington</h4>
+                    <p class="team-role">Engenheiro de Hardware e IoT</p>
+                    <p>Cuida da montagem física dos sensores, calibração dos componentes e comunicação sem fio entre a terra e o site.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="ph ph-drop-half-bottom"></i>
+                <span>AgroSmart</span>
+            </div>
+            <p>&copy; 2026 AgroSmart - Projeto de Irrigação Automática</p>
+            <p class="footer-tagline">Desenvolvido com 💧 e 💻 por Bruno, Elisandra, Kauã, Mariany e Welington</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Slider functionality
+        let slideIndex = 1;
+        let slideInterval;
+
+        function showSlide(n) {
+            let slides = document.getElementsByClassName("slide");
+            let dots = document.getElementsByClassName("dot");
+            
+            if (n > slides.length) slideIndex = 1;
+            if (n < 1) slideIndex = slides.length;
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove("active");
+            }
+            
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].classList.remove("active");
+            }
+            
+            slides[slideIndex - 1].classList.add("active");
+            dots[slideIndex - 1].classList.add("active");
+        }
+
+        function changeSlide(n) {
+            clearInterval(slideInterval);
+            showSlide(slideIndex += n);
+            autoSlide();
+        }
+
+        function currentSlide(n) {
+            clearInterval(slideInterval);
+            showSlide(slideIndex = n);
+            autoSlide();
+        }
+
+        function autoSlide() {
+            slideInterval = setInterval(() => {
+                slideIndex++;
+                showSlide(slideIndex);
+            }, 5000);
+        }
+
+        // Irrigation button
+        let isIrrigating = false;
+        function toggleIrrigation() {
+            const btn = document.getElementById("btn-irrigar");
+            isIrrigating = !isIrrigating;
+            
+            if (isIrrigating) {
+                btn.innerHTML = '<i class="ph ph-spinner ph-spin"></i> Irrigando...';
+                btn.style.background = 'linear-gradient(135deg, #ef4444 0%, #f97316 100%)';
+            } else {
+                btn.innerHTML = '<i class="ph ph-check"></i> Concluído';
+                btn.style.background = 'linear-gradient(135deg, #10b981 0%, #34d399 100%)';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="ph ph-play"></i> Ativar Agora';
+                    btn.style.background = '';
+                }, 2000);
+            }
+        }
+
+        // Start auto-slide
+        autoSlide();
+    </script>
+</body>
+</html>
